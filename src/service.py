@@ -34,32 +34,28 @@ class ArchiveService:
         tree = build_tree(files)
         hashes = hash_tree(tree)
 
-        with self._conn.transaction():
-
-            rows = self._conn.execute(
-                """
-                SELECT archive_id
-                FROM archives
-                WHERE root_hash = ANY(%s::bytea[])
-                ORDER BY archive_id
-                """,
-                (list(hashes.directory_hashes),),
-            ).fetchall()
-
-            self._conn.execute(
-                """
+        rows = self._conn.execute(
+            """
+            WITH inserted AS (
                 INSERT INTO archives (
                     archive_id,
                     root_hash,
                     files
                 )
                 VALUES (%s, %s, %s)
-                """,
-                (
-                    archive_id,
-                    hashes.root_hash,
-                    Jsonb(files),
-                ),
+                RETURNING archive_id
             )
+            SELECT archive_id
+            FROM archives
+            WHERE root_hash = ANY(%s::bytea[])
+            ORDER BY archive_id
+            """,
+            (
+                archive_id,
+                hashes.root_hash,
+                Jsonb(files),
+                list(hashes.directory_hashes),
+            ),
+        ).fetchall()
 
         return [row[0] for row in rows]

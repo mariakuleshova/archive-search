@@ -1,0 +1,71 @@
+[
+  {
+    "id": "demo_01",
+    "files": [
+      {"path": "file.bin", "md5": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+    ]
+  },
+  {
+    "id": "demo_02",
+    "files": [
+      {"path": "file.bin", "md5": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}
+    ]
+  },
+  {
+    "id": "demo_03",
+    "files": [
+      {"path": "inner/file.bin", "md5": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},
+      {"path": "extra.bin", "md5": "cccccccccccccccccccccccccccccccc"}
+    ]
+  },
+  {
+    "id": "demo_04",
+    "files": [
+      {"path": "outer/nested/f.txt", "md5": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},
+      {"path": "outer/data.txt", "md5": "cccccccccccccccccccccccccccccccc"},
+      {"path": "sibling/file.txt", "md5": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"},
+      {"path": "own.bin", "md5": "dddddddddddddddddddddddddddddddd"}
+    ]
+  },
+  {
+    "id": "demo_05",
+    "files": [
+      {"path": "x.bin", "md5": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},
+      {"path": "y.bin", "md5": "cccccccccccccccccccccccccccccccc"}
+    ]
+  },
+  {
+    "id": "demo_06",
+    "files": [
+      {"path": "left/f.bin", "md5": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},
+      {"path": "right/f.bin", "md5": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},
+      {"path": "own.bin", "md5": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"}
+    ]
+  },
+  {
+    "id": "demo_07",
+    "files": [
+      {"path": "renamed.txt", "md5": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+    ]
+  },
+  {
+    "id": "demo_08",
+    "files": [
+      {"path": "holder/a.bin", "md5": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},
+      {"path": "holder/f.bin", "md5": "ffffffffffffffffffffffffffffffff"}
+    ]
+  },
+  {
+    "id": "demo_09",
+    "files": [
+      {"path": "container/x.bin", "md5": "99999999999999999999999999999999"},
+      {"path": "extra.bin", "md5": "88888888888888888888888888888888"}
+    ]
+  },
+  {
+    "id": "demo_10",
+    "files": [
+      {"path": "x.bin", "md5": "99999999999999999999999999999999"}
+    ]
+  }
+]

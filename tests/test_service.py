@@ -155,3 +155,36 @@ def test_duplicate_archive_id(service):
     )
 
     assert service.add_archive(outer) == ["A"]
+
+
+def test_demo_fixture(service):
+    from pathlib import Path
+    from main import read_archives
+
+    path = (
+        Path(__file__).resolve().parents[1]
+        / "data"
+        / "demo.json"
+    )
+
+    expected = [
+        [],
+        [],
+        ["demo_01"],
+        ["demo_01", "demo_02", "demo_03"],
+        [],
+        ["demo_01"],
+        ["demo_01"],
+        [],
+        [],
+        [],
+    ]
+
+    archives = list(read_archives(path))
+
+    assert len(archives) == 10
+
+    for archive, matches in zip(
+        archives, expected, strict=True
+    ):
+        assert service.add_archive(archive) == matches, archive["id"]

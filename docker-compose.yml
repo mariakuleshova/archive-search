@@ -1,0 +1,41 @@
+services:
+  db:
+    image: postgres:18
+
+    environment:
+      POSTGRES_DB: kaspersky_archive_search
+      POSTGRES_USER: archive_user
+      POSTGRES_PASSWORD: sandbox_password
+
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+
+    environment:
+      PGHOST: db
+      PGPORT: 5432
+      PGDATABASE: kaspersky_archive_search
+      PGUSER: archive_user
+      PGPASSWORD: sandbox_password
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    volumes:
+      - ./data:/app/data
+      - ./benchmarks/results:/app/benchmarks/results
+
+volumes:
+  pgdata:
