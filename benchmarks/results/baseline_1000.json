@@ -1,0 +1,33 @@
+{
+  "dataset": "data\\generated\\small",
+  "archives_processed": 1000,
+  "archives_stored": 1000,
+  "files_processed": 117779,
+  "nested_archives": 50,
+  "total_time_sec": 1.977,
+  "throughput_archives_sec": 505.86,
+  "latency_ms": {
+    "mean": 1.886,
+    "min": 1.078,
+    "p50": 1.8,
+    "p95": 2.731,
+    "p99": 3.841,
+    "max": 6.575
+  },
+  "quality": {
+    "exact_match_rate_pct": 100.0,
+    "mismatches": 0,
+    "true_positives": 64,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "mismatch_examples": []
+  },
+  "storage": {
+    "total_bytes": 6242304,
+    "indexes_bytes": 139264,
+    "total_mib": 5.95,
+    "indexes_mib": 0.13
+  }
+}
